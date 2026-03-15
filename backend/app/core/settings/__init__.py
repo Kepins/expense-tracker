@@ -1,6 +1,5 @@
 import importlib
 import logging
-import logging.config
 import os
 from functools import lru_cache
 
@@ -34,6 +33,5 @@ def get_settings() -> Settings:
     settings_class = getattr(importlib.import_module(module_path), class_name)
 
     settings: Settings = settings_class()
-    logging.config.dictConfig(settings.logging_config)
     logger.info("Using settings: %(settings_class_dotted)s" % {"settings_class_dotted": settings_class_dotted})
     return settings

@@ -14,7 +14,8 @@ ENV SETTINGS=local
 RUN pip install --no-cache-dir --upgrade -r /code/requirements/local.txt
 
 COPY alembic.ini alembic.ini
+COPY logging.yaml logging.yaml
 COPY ./alembic ./alembic
 COPY ./app ./app
 
-CMD ["uvicorn", "app.asgi:app", "--port", "8000", "--host", "::", "--reload"]
+CMD ["uvicorn", "app.asgi:app", "--log-config", "logging.yaml", "--port", "8000", "--host", "::", "--reload"]

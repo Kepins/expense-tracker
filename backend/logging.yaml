@@ -1,0 +1,28 @@
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  generic:
+    format: "%(levelname)-8s [%(name)s] %(message)s"
+
+handlers:
+  console:
+    level: NOTSET
+    class: logging.StreamHandler
+    formatter: generic
+    stream: ext://sys.stderr
+
+root:
+  level: WARNING
+  handlers: [console]
+
+loggers:
+  app:
+    handlers: [console]
+    level: INFO
+    propagate: False
+
+  uvicorn:
+    handlers: [console]
+    level: INFO
+    propagate: False
